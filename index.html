@@ -239,9 +239,9 @@ body.overview #overview-board{display:grid}
 .gate h1,.gate h2{margin:0;font-weight:700;line-height:1.2}
 .gate h1{font-size:40px}
 .gate h2{font-size:28px}
-body[data-view="menu"] #menu,body[data-view="history"] #history,body[data-view="finance"] #finance,body[data-view="horizon"] #horizon{display:flex;flex-direction:column;gap:16px}
+body[data-view="menu"] #menu,body[data-view="history"] #history,body[data-view="money"] #money{display:flex;flex-direction:column;gap:16px}
 body[data-view="menu"] #menu,body[data-view="history"] #history{justify-content:safe center}
-body[data-view="menu"] #stage,body[data-view="menu"] #pstage,body[data-view="menu"] .dock,body[data-view="history"] #stage,body[data-view="history"] #pstage,body[data-view="history"] .dock,body[data-view="proposal"] #stage,body[data-view="proposal"] #proposal,body[data-view="finance"] #stage,body[data-view="finance"] #pstage,body[data-view="finance"] .dock,body[data-view="horizon"] #stage,body[data-view="horizon"] #pstage,body[data-view="horizon"] .dock,body[data-view="deck"] #pstage{display:none !important}
+body[data-view="menu"] #stage,body[data-view="menu"] #pstage,body[data-view="menu"] .dock,body[data-view="history"] #stage,body[data-view="history"] #pstage,body[data-view="history"] .dock,body[data-view="proposal"] #stage,body[data-view="proposal"] #proposal,body[data-view="money"] #stage,body[data-view="money"] #pstage,body[data-view="money"] .dock,body[data-view="deck"] #pstage{display:none !important}
 body[data-view="proposal"] #pstage{display:block !important}
 body[data-view="proposal"] .dock{display:flex !important}
 body.overview #pstage{display:none !important}
@@ -254,7 +254,41 @@ body[data-view="deck-backup"] .dock,body[data-view="proposal-backup"] .dock{disp
 .card-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .menu-grid .stamp{color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
 body:not([data-view="deck"]) #assumptions{display:none}
-body[data-view="menu"] #home,body[data-view="menu"] #now,body[data-view="history"] #now,body[data-view="finance"] #now,body[data-view="horizon"] #now{display:none}
+body[data-view="menu"] #home,body[data-view="menu"] #now,body[data-view="history"] #now,body[data-view="money"] #now{display:none}
+#menu .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.page-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.page-tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;font:inherit}
+.page-tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
+.tab-panel{display:none;flex-direction:column;gap:16px}
+.tab-panel.on{display:flex}
+.rev-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rev-kpis .card{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rev-kpis .figure{font-size:22px}
+.rev-kpis .tag{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:2px;border-radius:12px;line-height:1.35;white-space:normal}
+.rev-kpis .tag .sub{font-size:11px;font-weight:500;color:var(--muted)}
+.rev-irr{color:var(--muted);font-size:12px}
+.rev-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rev-tools button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+.rev-tools button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.rev-hint{color:var(--muted);font-size:13px;line-height:1.6}
+.rev-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.rev-table{width:100%;border-collapse:collapse;min-width:1180px}
+.rev-table th{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.rev-table .sub{display:block;font-weight:500;font-size:11px}
+.rev-head-sum th{color:var(--text);background:var(--page);font-size:13px}
+.rev-band td{background:var(--page);font-weight:700;color:var(--text)}
+.rev-name{white-space:normal;min-width:190px}
+.rev-name b{display:block}
+.rev-name span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.rev-cat{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;background:var(--teal-dim);color:var(--accent)}
+.rev-cat.superapp{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.rev-row.off td{opacity:.45}
+.rev-switch{width:44px;height:26px;border-radius:99px;border:1px solid var(--line);background:var(--page);position:relative;cursor:pointer;padding:0}
+.rev-switch i{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.rev-switch[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.rev-switch[aria-pressed="true"] i{right:auto;left:2px}
+@media (max-width:1100px){.rev-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.rev-kpis{grid-template-columns:1fr}}
 .menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .menu-grid button,.back{text-align:right;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:28px 22px;cursor:pointer;font:inherit}
 .menu-grid button{display:grid;gap:8px;align-content:start}
@@ -277,8 +311,8 @@ button.spend:hover{border-color:var(--accent)}
 .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{background:var(--page);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;line-height:1.45}
-@media (max-width:1100px){.menu-grid,.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.menu-grid,.svc-grid,#history .menu-grid{grid-template-columns:1fr}.gate{padding:16px}.card-line{flex-wrap:wrap}}
+@media (max-width:1100px){.menu-grid,#menu .menu-grid,.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.menu-grid,#menu .menu-grid,.svc-grid,#history .menu-grid{grid-template-columns:1fr}.gate{padding:16px}.card-line{flex-wrap:wrap}}
 @media print{
   @page{size:338.67mm 190.5mm;margin:0}
   html,body{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:visible}
@@ -295,8 +329,8 @@ button.spend:hover{border-color:var(--accent)}
   .paths{gap:6px}
   .paths li{min-height:0;padding:6px 16px}
   .gate{display:none !important}
-  body[data-view="finance"] .slide{display:none !important}
-  body[data-view="finance"] #finance{display:block !important;position:static;height:auto;overflow:visible}
+  body[data-view="money"] .slide{display:none !important}
+  body[data-view="money"] #money,body[data-view="money"] .tab-panel.on{display:block !important;position:static;height:auto;overflow:visible}
 }
 </style>
 <script>try{if(localStorage.getItem("autolight-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
@@ -321,8 +355,7 @@ button.spend:hover{border-color:var(--accent)}
   <div class="menu-grid">
     <button type="button" data-open="proposal"><img class="menu-art" src="art/menu-proposal.png" alt=""><span class="idx">۱</span><b>پروپوزال طرح جامع کسب‌وکار</b></button>
     <button type="button" data-open="deck"><img class="menu-art" src="art/menu-investment.png" alt=""><span class="idx">۲</span><b>طرح سرمایه‌گذاری خصوصی</b></button>
-    <button type="button" data-open="finance"><img class="menu-art" src="art/menu-finance.png" alt=""><span class="idx">۳</span><b>نمای مالی و درآمدی</b></button>
-    <button type="button" data-open="horizon"><img class="menu-art" src="art/menu-horizon.png" alt=""><span class="idx">۴</span><b>افق درآمدزایی</b></button>
+    <button type="button" data-open="money"><img class="menu-art" src="art/menu-finance.png" alt=""><span class="idx">۳</span><b>نمای مالی و افق درآمد</b></button>
   </div>
 </section>
 <section id="history" class="gate">
@@ -333,10 +366,15 @@ button.spend:hover{border-color:var(--accent)}
     <button type="button" data-open="deck-backup"><img class="menu-art" src="art/menu-investment.png" alt=""><span class="idx">۲</span><span class="card-line"><b>طرح سرمایه‌گذاری خصوصی</b><span class="stamp">backup - 20261120</span></span></button>
   </div>
 </section>
-<section id="horizon" class="gate">
+<section id="money" class="gate">
+  <div class="page-tabs" role="tablist">
+    <button type="button" role="tab" data-tab="overall" aria-selected="true">انواع مدل های درآمدی</button>
+    <button type="button" role="tab" data-tab="horizon" aria-selected="false">افق بعدی · سوپراپ یا سوپرسایت</button>
+    <button type="button" role="tab" data-tab="finance" aria-selected="false">نمای مالی</button>
+  </div>
+  <div id="horizon" class="tab-panel" data-panel="horizon">
   <p class="kicker">افق بعدی · سوپراپ یا سوپرسایت</p>
   <h2>خدماتی که بعداً می‌توانند کنار معامله پول بسازند</h2>
-  <p class="note">این صفحه محصول همین سرمایه‌گذاری نیست. فهرست از ماتریس کشف سوپراپ آمده است. هر دسته یک مسیر درآمد است: کارمزد، کمیسیون یا حاشیه فروش. عدد درآمد این خدمات در این طرح نیست.</p>
   <button type="button" class="card spend" id="openLead"><span class="tag">تابلو رهبری</span><h3>نبض تراکنش و درآمد خدمات</h3><span class="unit">امروز و این ماه، به ریال. برای دیدن جزئیات کلیک کنید.</span></button>
   <div class="svc-grid">
 <div class="card"><span class="tag">کارمزد استعلام و پرداخت</span><h3>خلافی و استعلام</h3><div class="chips"><span>استعلام خلافی خودرو</span><span>خلافی موتور</span><span>مشاهده عکس خلافی</span><span>سرویس اعتراض به جریمه</span></div></div>
@@ -371,8 +409,8 @@ button.spend:hover{border-color:var(--accent)}
       <p class="note">اعداد از تابلو رهبری سوپراپ است و درآمد محقق‌شده این طرح نیست. واحد اصلی ریال است.</p>
     </div>
   </div>
-</section>
-<section id="finance" class="gate">
+  </div>
+  <div id="finance" class="tab-panel" data-panel="finance">
   <p class="kicker">نمای مالی</p>
   <h2>دو بخش سرمایه خرید سهام است؛ سرمایه‌گذار چه می‌گیرد</h2>
   <div class="play">
@@ -402,6 +440,45 @@ button.spend:hover{border-color:var(--accent)}
         <tbody id="spendBody"></tbody>
       </table>
       <p class="note" id="spendNote"></p>
+    </div>
+  </div>
+  </div>
+  <div id="overall" class="tab-panel on" data-panel="overall">
+    <p class="kicker">انواع مدل های درآمدی</p>
+    <h2>مدل های درآمدی</h2>
+    <div class="rev-kpis" id="revKpis"></div>
+    <div class="rev-tools">
+      <button type="button" data-rev-filter="all" aria-pressed="true">همه</button>
+      <button type="button" data-rev-filter="platform" aria-pressed="false">پلتفرم</button>
+      <button type="button" data-rev-filter="superapp" aria-pressed="false">سوپراپ</button>
+      <span class="rev-hint">فقط ردیف‌های روشن در جمع می‌آیند. جمع ستون درآمد، درآمد روزانه است و درآمد ماهانه همان عدد ضرب در ۳۰ است.</span>
+    </div>
+    <div class="rev-wrap">
+      <table class="rev-table">
+        <thead>
+          <tr class="rev-head-sum">
+            <th colspan="5" id="revHeadLabel"></th>
+            <th id="revHeadAppTr"></th>
+            <th id="revHeadAppRev"></th>
+            <th id="revHeadSold"></th>
+            <th id="revHeadTx"></th>
+            <th id="revHeadMonth"></th>
+          </tr>
+          <tr>
+            <th>انتخاب<span class="sub">Pick</span></th>
+            <th>دسته<span class="sub">Category</span></th>
+            <th>مدل درآمد<span class="sub">Revenue Model</span></th>
+            <th>تعداد شعبه<span class="sub">Branch count</span></th>
+            <th>واحد<span class="sub">Unit (IRR)</span></th>
+            <th>تراکنش اپ<span class="sub">APP TRs</span></th>
+            <th>درآمد اپ<span class="sub">APP Revs (IRR)</span></th>
+            <th>فروش روزانه<span class="sub">Daily sold</span></th>
+            <th>تراکنش روزانه<span class="sub">Daily Transactions</span></th>
+            <th>درآمد ماهانه<span class="sub">Monthly Revenue (IRR)</span></th>
+          </tr>
+        </thead>
+        <tbody id="revBody"></tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -2596,6 +2673,7 @@ button.spend:hover{border-color:var(--accent)}
       el.value = document.getElementById(el.getAttribute("data-bind")).value;
     });
     paintInputs();
+    paintOverall();
   }
   function rowBar(label, value, max, meta) {
     var w = Math.max(0, Math.min(100, value / max * 100));
@@ -2873,7 +2951,8 @@ button.spend:hover{border-color:var(--accent)}
     if (name === "deck") show(index);
     else if (name === "proposal") showProposal(pindex);
     else if (name === "deck-backup" || name === "proposal-backup") showBackup(name === "proposal-backup" ? bpIndex : bIndex);
-    else document.getElementById("now").textContent = name === "menu" ? "منو" : (name === "history" ? "تاریخچه" : (name === "horizon" ? "افق درآمدزایی" : "نمای مالی"));
+    else document.getElementById("now").textContent = name === "menu" ? "منو" : (name === "history" ? "تاریخچه" : "نمای مالی و افق درآمد");
+    if (name === "money") showMoneyTab("overall");
   }
   document.body.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-open]");
@@ -2883,6 +2962,126 @@ button.spend:hover{border-color:var(--accent)}
     if (btn.getAttribute("data-open") === "deck-backup") bIndex = 0;
     if (btn.getAttribute("data-open") === "proposal-backup") bpIndex = 0;
     setView(btn.getAttribute("data-open"));
+  });
+  function showMoneyTab(name) {
+    document.querySelectorAll("[data-tab]").forEach(function (btn) {
+      btn.setAttribute("aria-selected", btn.getAttribute("data-tab") === name ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(function (panel) {
+      panel.classList.toggle("on", panel.getAttribute("data-panel") === name);
+    });
+  }
+  var revenueModels = [
+    { on: true, cat: "platform", name: "C2B,C2C Commissions", fa: "", branches: 1, unit: 600000000, appTr: null, appRev: null, sold: 1, dailyTx: 1, monthRev: 600000000 },
+    { on: true, cat: "platform", name: "Franchise C2B,C2C Commissions", fa: "", branches: 1, unit: 300000000, appTr: null, appRev: null, sold: 1, dailyTx: 1, monthRev: 300000000 },
+    { on: true, cat: "platform", name: "B2B,B2C Commissions", fa: "", branches: 1, unit: 60000000, appTr: null, appRev: null, sold: 0.5, dailyTx: 0.5, monthRev: 30000000 },
+    { on: false, cat: "platform", name: "Buyer Subscription", fa: "", branches: 0.33, unit: 10000000, appTr: null, appRev: null, sold: 60, dailyTx: 20, monthRev: 200000000 },
+    { on: true, cat: "platform", name: "Installment buy request", fa: "", branches: 1, unit: 600000000, appTr: null, appRev: null, sold: 1, dailyTx: 1, monthRev: 600000000 },
+    { on: false, cat: "superapp", name: "Freeway tolls", fa: "عوارض آزادراهی", branches: 1, unit: 319425, appTr: 14997, appRev: 4790419220, sold: 1499.7, dailyTx: 1500, monthRev: 479041922 },
+    { on: false, cat: "superapp", name: "Annual fees", fa: "عوارض سالانه", branches: 1, unit: 199949, appTr: 2037, appRev: 407296007, sold: 203.7, dailyTx: 204, monthRev: 40729601 },
+    { on: false, cat: "superapp", name: "Traffic zone plan", fa: "طرح ترافیک", branches: 1, unit: 31956, appTr: 11312, appRev: 361489003, sold: 1131.2, dailyTx: 1131, monthRev: 36148900 },
+    { on: false, cat: "superapp", name: "Mashhad Elite curbside parking", fa: "پارک حاشیه‌ای الیت مشهد", branches: 1, unit: 31958, appTr: 8842, appRev: 282568503, sold: 884.2, dailyTx: 0, monthRev: 0 },
+    { on: false, cat: "superapp", name: "Traffic violation photo", fa: "مشاهده عکس خلافی", branches: 1, unit: 59918, appTr: 4283, appRev: 256629597, sold: 428.3, dailyTx: 428, monthRev: 25662960 },
+    { on: false, cat: "superapp", name: "License plate history inquiry", fa: "استعلام تاریخچه پلاک", branches: 1, unit: 59928, appTr: 2970, appRev: 177985043, sold: 297, dailyTx: 297, monthRev: 17798504 },
+    { on: false, cat: "superapp", name: "Traffic violations inquiry", fa: "استعلام خلافی", branches: 1, unit: 23968, appTr: 6925, appRev: 165981401, sold: 692.5, dailyTx: 693, monthRev: 16598140 },
+    { on: false, cat: "superapp", name: "Vehicle card & document inquiry", fa: "استعلام کارت و سند خودرو", branches: 1, unit: 35949, appTr: 3696, appRev: 132867904, sold: 369.6, dailyTx: 370, monthRev: 13286790 },
+    { on: false, cat: "superapp", name: "License plate inquiry", fa: "استعلام پلاک", branches: 1, unit: 11984, appTr: 10172, appRev: 121899058, sold: 1017.2, dailyTx: 1017, monthRev: 12189906 },
+    { on: false, cat: "superapp", name: "Driving license inquiry", fa: "استعلام گواهینامه", branches: 1, unit: 23970, appTr: 4766, appRev: 114241562, sold: 476.6, dailyTx: 477, monthRev: 11424156 }
+  ];
+  var revFilter = "all";
+  function tomanOnly(million) {
+    if (!isFinite(million)) return "—";
+    var v = Math.abs(million);
+    if (v >= 1000) return fa(v / 1000, Math.abs(v / 1000 - Math.round(v / 1000)) < 0.001 ? 0 : 2) + " میلیارد تومان";
+    return fa(v, Math.abs(v - Math.round(v)) < 0.001 ? 0 : 2) + " میلیون تومان";
+  }
+  function revQty(n) {
+    if (n == null || !isFinite(n)) return "—";
+    var abs = Math.abs(n);
+    var digits = Math.abs(abs - Math.round(abs)) < 1e-9 ? 0 : (Math.abs(abs * 10 - Math.round(abs * 10)) < 1e-6 ? 1 : 2);
+    return fa(n, digits);
+  }
+  function revIrr(n) {
+    if (n == null || !isFinite(n)) return "—";
+    return fa(n, 0);
+  }
+  function sumBy(rows, key) {
+    return rows.reduce(function (sum, row) {
+      return sum + (typeof row[key] === "number" ? row[key] : 0);
+    }, 0);
+  }
+  function revMoneyCard(label, en, irr, picked) {
+    var million = irr / 1e7;
+    return "<div class='card" + (picked ? " pick" : "") + "'><span class='tag'>" + label + "<span class='sub'>" + en + "</span></span><div class='figure'>" + tomanOnly(million) + "</div><span class='rev-irr'>" + revIrr(irr) + " ریال</span><span class='usd'>" + (usdOf(million) || "۰ دلار") + "</span></div>";
+  }
+  function revTxCard(label, en, n) {
+    return "<div class='card'><span class='tag'>" + label + "<span class='sub'>" + en + "</span></span><div class='figure'>" + revQty(n) + "</div><span class='rev-irr'>تراکنش</span></div>";
+  }
+  function paintOverall() {
+    var picked = revenueModels.filter(function (row) { return row.on; });
+    var platform = picked.filter(function (row) { return row.cat === "platform"; });
+    var superapp = picked.filter(function (row) { return row.cat === "superapp"; });
+    var dailyPlatform = sumBy(platform, "monthRev");
+    var dailySuper = sumBy(superapp, "monthRev");
+    var dailyTx = sumBy(platform, "dailyTx");
+    document.getElementById("revKpis").innerHTML = [
+      revMoneyCard("درآمد روزانه پلتفرم", "Daily Platform Revenue", dailyPlatform, false),
+      revMoneyCard("درآمد ماهانه پلتفرم", "Monthly Platform Revenue", dailyPlatform * 30, false),
+      revMoneyCard("درآمد روزانه کل", "Daily Whole Revenue", dailyPlatform + dailySuper, true),
+      revMoneyCard("درآمد ماهانه کل", "Monthly Whole Revenue", (dailyPlatform + dailySuper) * 30, true),
+      revMoneyCard("درآمد روزانه سوپراپ", "Daily Superapp Revenue", dailySuper, false),
+      revMoneyCard("درآمد ماهانه سوپراپ", "Monthly Superapp Revenue", dailySuper * 30, false),
+      revTxCard("تراکنش روزانه پلتفرم", "Daily Platform Transaction", dailyTx),
+      revTxCard("تراکنش ماهانه پلتفرم", "Monthly Platform Transaction", dailyTx * 30)
+    ].join("");
+    document.querySelectorAll("[data-rev-filter]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-rev-filter") === revFilter ? "true" : "false");
+    });
+    document.getElementById("revHeadLabel").textContent = "جمع ردیف‌های روشن · " + fa(picked.length, 0) + " از " + fa(revenueModels.length, 0);
+    document.getElementById("revHeadAppTr").textContent = revQty(sumBy(picked, "appTr"));
+    document.getElementById("revHeadAppRev").textContent = revIrr(sumBy(picked, "appRev"));
+    document.getElementById("revHeadSold").textContent = revQty(sumBy(picked, "sold"));
+    document.getElementById("revHeadTx").textContent = revQty(sumBy(picked, "dailyTx"));
+    document.getElementById("revHeadMonth").textContent = revIrr(sumBy(picked, "monthRev"));
+    var html = "";
+    var lastCat = "";
+    revenueModels.forEach(function (row, index) {
+      if (revFilter !== "all" && row.cat !== revFilter) return;
+      if (revFilter === "all" && row.cat !== lastCat) {
+        lastCat = row.cat;
+        html += "<tr class='rev-band'><td colspan='10'>" + (row.cat === "platform" ? "پلتفرم · Platform" : "سوپراپ · Superapp") + "</td></tr>";
+      }
+      html += "<tr class='rev-row " + row.cat + (row.on ? "" : " off") + "'>"
+        + "<td><button type='button' class='rev-switch' data-rev='" + index + "' aria-pressed='" + (row.on ? "true" : "false") + "' aria-label='انتخاب مدل'><i></i></button></td>"
+        + "<td><span class='rev-cat " + row.cat + "'>" + (row.cat === "platform" ? "Platform" : "Superapp") + "</span></td>"
+        + "<td class='rev-name'><b>" + (row.fa || row.name) + "</b>" + (row.fa ? "<span>" + row.name + "</span>" : "") + "</td>"
+        + "<td>" + revQty(row.branches) + "</td>"
+        + "<td>" + revIrr(row.unit) + "</td>"
+        + "<td>" + revQty(row.appTr) + "</td>"
+        + "<td>" + revIrr(row.appRev) + "</td>"
+        + "<td>" + revQty(row.sold) + "</td>"
+        + "<td>" + revQty(row.dailyTx) + "</td>"
+        + "<td>" + revIrr(row.monthRev) + "</td>"
+        + "</tr>";
+    });
+    document.getElementById("revBody").innerHTML = html;
+  }
+  document.getElementById("overall").addEventListener("click", function (event) {
+    var filter = event.target.closest("[data-rev-filter]");
+    if (filter) {
+      revFilter = filter.getAttribute("data-rev-filter");
+      paintOverall();
+      return;
+    }
+    var btn = event.target.closest("[data-rev]");
+    if (!btn) return;
+    var row = revenueModels[Number(btn.getAttribute("data-rev"))];
+    row.on = !row.on;
+    paintOverall();
+  });
+  document.querySelector(".page-tabs").addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-tab]");
+    if (btn) showMoneyTab(btn.getAttribute("data-tab"));
   });
   document.getElementById("finance").addEventListener("input", function (event) {
     var field = event.target.closest("[data-bind]");
