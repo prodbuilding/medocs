@@ -239,9 +239,9 @@ body.overview #overview-board{display:grid}
 .gate h1,.gate h2{margin:0;font-weight:700;line-height:1.2}
 .gate h1{font-size:40px}
 .gate h2{font-size:28px}
-body[data-view="menu"] #menu,body[data-view="history"] #history,body[data-view="money"] #money{display:flex;flex-direction:column;gap:16px}
+body[data-view="menu"] #menu,body[data-view="history"] #history,body[data-view="money"] #money,body[data-view="mom"] #mom{display:flex;flex-direction:column;gap:16px}
 body[data-view="menu"] #menu,body[data-view="history"] #history{justify-content:safe center}
-body[data-view="menu"] #stage,body[data-view="menu"] #pstage,body[data-view="menu"] .dock,body[data-view="history"] #stage,body[data-view="history"] #pstage,body[data-view="history"] .dock,body[data-view="proposal"] #stage,body[data-view="proposal"] #proposal,body[data-view="money"] #stage,body[data-view="money"] #pstage,body[data-view="money"] .dock,body[data-view="deck"] #pstage{display:none !important}
+body[data-view="menu"] #stage,body[data-view="menu"] #pstage,body[data-view="menu"] .dock,body[data-view="history"] #stage,body[data-view="history"] #pstage,body[data-view="history"] .dock,body[data-view="mom"] #stage,body[data-view="mom"] #pstage,body[data-view="mom"] .dock,body[data-view="proposal"] #stage,body[data-view="proposal"] #proposal,body[data-view="money"] #stage,body[data-view="money"] #pstage,body[data-view="money"] .dock,body[data-view="deck"] #pstage{display:none !important}
 body[data-view="proposal"] #pstage{display:block !important}
 body[data-view="proposal"] .dock{display:flex !important}
 body.overview #pstage{display:none !important}
@@ -254,7 +254,49 @@ body[data-view="deck-backup"] .dock,body[data-view="proposal-backup"] .dock{disp
 .card-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .menu-grid .stamp{color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
 body:not([data-view="deck"]) #assumptions{display:none}
-body[data-view="menu"] #home,body[data-view="menu"] #now,body[data-view="history"] #now,body[data-view="money"] #now{display:none}
+body[data-view="menu"] #home,body[data-view="menu"] #now,body[data-view="history"] #now,body[data-view="mom"] #now,body[data-view="money"] #now{display:none}
+.mom-list{display:flex;flex-direction:column;gap:10px;width:100%;align-self:stretch}
+.mom-item{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.mom-item summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;cursor:pointer;list-style:none}
+.mom-item summary::-webkit-details-marker{display:none}
+.mom-when{display:flex;flex-direction:column;gap:4px}
+.mom-when b{font-size:18px}
+.mom-when span{color:var(--muted);font-size:14px;font-weight:700}
+.mom-item summary::after{content:"";width:8px;height:8px;border-left:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none}
+.mom-item[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.funnel-board{background:#3d4654;color:#f7f8fa;border-radius:18px;padding:20px 18px 16px;display:flex;flex-direction:column;gap:16px}
+.funnel-board h2{margin:0;text-align:center;color:#fff;font-size:32px}
+.funnel-configs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.funnel-config{background:#f7f8fa;color:#1c2430;border:1px solid #d5dbe3;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.funnel-config .team{font-size:11px;font-weight:700}
+.funnel-config .team.call{color:#a87400}
+.funnel-config .team.inspect{color:#087f78}
+.funnel-config .team.sales{color:#8e4e4a}
+.funnel-config b{font-size:14px}
+.funnel-pct{display:flex;align-items:center;gap:4px}
+.funnel-pct input{width:100%;box-sizing:border-box;border:1px solid #c5ced8;border-radius:6px;padding:6px 8px;font:inherit;background:#fff;color:#1c2430}
+.funnel-pct span{font-weight:700}
+.funnel-chart{display:flex;flex-direction:column;gap:8px}
+.funnel-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.funnel-name{display:flex;flex-direction:column;gap:2px}
+.funnel-name b{font-size:15px}
+.funnel-name span{font-size:12px;color:#c5ced8}
+.funnel-track{display:flex;justify-content:center;align-items:center;min-height:32px}
+.funnel-bar{position:relative;height:30px;background:#e0a106;border-radius:3px;display:flex;align-items:center;justify-content:center;min-width:6px}
+.funnel-val{font-weight:700;font-size:13px;white-space:nowrap;color:#1c1408}
+.funnel-val.out{position:absolute;top:50%;right:calc(100% + 8px);transform:translateY(-50%);background:#e8edf2;color:#1c2430;border-radius:4px;padding:3px 8px}
+.funnel-total{text-align:center}
+.funnel-total b{display:block;font-size:28px;line-height:1.2}
+.funnel-total span{color:#c5ced8;font-size:13px}
+#finance.tab-panel{display:none !important}
+@media (max-width:1100px){.funnel-configs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.funnel-configs{grid-template-columns:1fr 1fr}.funnel-row{grid-template-columns:1fr}}
+.mom-body{display:flex;flex-direction:column;gap:14px;padding:0 18px 18px;line-height:1.75}
+.mom-body h3{margin:6px 0 0;font-size:18px}
+.mom-body p,.mom-body ul{margin:0}
+.mom-body ul{padding:0 18px 0 0}
+.mom-meta{display:grid;gap:6px}
+.mom-meta b{font-weight:700}
 #menu .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .page-tabs{display:flex;gap:8px;flex-wrap:wrap}
 .page-tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;font:inherit}
@@ -343,6 +385,7 @@ button.spend:hover{border-color:var(--accent)}
     <button type="button" id="theme" class="icon" title="حالت روشن" aria-label="حالت روشن"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <button type="button" id="full" class="icon" title="تمام‌صفحه (F)" aria-label="تمام‌صفحه، کلید F"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" id="historyBtn" class="icon" data-open="history" title="تاریخچه" aria-label="تاریخچه"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" id="momBtn" class="icon" data-open="mom" title="صورتجلسه" aria-label="صورتجلسه"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 3.5h8a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 3.5v1.2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V3.5M9 11h6M9 14.5h6M9 18h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <button type="button" id="assumptions" class="icon" title="فرض‌های مالی" aria-label="فرض‌های مالی"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 7v0M14 12v0M10 17v0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="7" r="1.6" fill="currentColor"/><circle cx="14" cy="12" r="1.6" fill="currentColor"/><circle cx="10" cy="17" r="1.6" fill="currentColor"/></svg></button>
     <button type="button" class="icon primary" id="pdf" title="PDF" aria-label="دریافت PDF"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
@@ -366,24 +409,93 @@ button.spend:hover{border-color:var(--accent)}
     <button type="button" data-open="deck-backup"><img class="menu-art" src="art/menu-investment.png" alt=""><span class="idx">۲</span><span class="card-line"><b>طرح سرمایه‌گذاری خصوصی</b><span class="stamp">backup - 20261120</span></span></button>
   </div>
 </section>
+<section id="mom" class="gate">
+  <p class="kicker">صورتجلسه</p>
+  <h1>جلسه‌ها</h1>
+  <div class="mom-list">
+    <details class="mom-item">
+      <summary>
+        <span class="mom-when"><b>صورتجلسه تیم اصلی پروژه</b><span>یکشنبه ۸ آذر ۱۴۰۵ · ساعت ۱۸</span></span>
+      </summary>
+      <div class="mom-body">
+        <div class="mom-meta">
+          <p><b>موضوع:</b> ساختار سرمایه‌گذاری، تعهدات شرکا، مدل مالی و نقشه راه اجرایی</p>
+          <p><b>حاضرین:</b> حامد رحیمی، سهیل مقدم، سعید محمدی</p>
+          <p><b>مخاطبان:</b> حامد رحیمی، سهیل مقدم، سعید محمدی و علی مردانی</p>
+        </div>
+        <h3>۱. تعهدات شرکا و شرایط خروج</h3>
+        <p>مقرر شد چارچوب حقوقی همکاری شرکا با محوریت موارد زیر تدوین شود:</p>
+        <ul>
+          <li>تعهد به همکاری بلندمدت و عدم ترک یک‌جانبه مسئولیت‌ها.</li>
+          <li>تعیین فرآیند خروج شرکا و تحویل کامل مسئولیت‌ها.</li>
+          <li>تعیین سازوکار ارزش‌گذاری و انتقال سهام.</li>
+          <li>حق تقدم خرید سهام برای اعضای شرکت و هیئت‌مدیره.</li>
+          <li>تعیین ضمانت اجرایی و وجه التزام در صورت نقض تعهدات.</li>
+        </ul>
+        <h3>۲. بررسی اولیه مدل عملیاتی و هزینه‌ها (Business Funnel &amp; Cost Structure)</h3>
+        <p>در جلسه، فانل عملیاتی کسب‌وکار، ظرفیت فروش و ساختار هزینه‌های مورد نیاز برای راه‌اندازی بررسی شد.</p>
+        <p>سرفصل‌های هزینه‌ای بررسی‌شده عبارت‌اند از:</p>
+        <ul>
+          <li>اجاره دفتر و شعبه (Rent)</li>
+          <li>توسعه محصول و فناوری (Product)</li>
+          <li>حقوق ۲ نیروی مرکز تماس (Call Center)</li>
+          <li>حقوق ۲ نیروی کارشناسی خودرو (Inspector)</li>
+          <li>حقوق مؤسسان (Co-founders)</li>
+          <li>حقوق نیروی فروش (Sales Agent)</li>
+          <li>بازاریابی و جذب مشتری (Marketing)</li>
+          <li>سایر هزینه‌ها (Other Expenses)</li>
+        </ul>
+        <p>همچنین حجم اولیه معاملات (GMV) استخراج و برنامه عملیاتی ماه اول با هدف <b>۱۵ فروش به ازای هر شعبه</b>، به همراه هزینه‌های مورد نیاز برای تحقق این هدف، بررسی شد.</p>
+        <h3>۳. مدل مالی و ارزش‌گذاری (Financial Model &amp; Valuation)</h3>
+        <p>مقرر شد مدل مالی کسب‌وکار در سه سناریوی بدبینانه، واقع‌بینانه و خوش‌بینانه، شامل موارد زیر تدوین شود:</p>
+        <ul>
+          <li>مدل درآمدی، GMV و حجم معاملات.</li>
+          <li>درآمد عملیاتی و هزینه‌های ثابت و متغیر.</li>
+          <li>جریان نقدینگی و نقطه سربه‌سر.</li>
+          <li>ارزش‌گذاری شرکت و ساختار سهام‌داری.</li>
+        </ul>
+        <p>هدف، بررسی و ارائه منطق تخصیص <b>۲۵٪ سهام در ازای سرمایه‌گذاری پیشنهادی ۶۰ میلیارد تومان</b> است.</p>
+        <p><b>مسئول تدوین مدل مالی:</b> سعید محمدی</p>
+        <h3>۴. مشاوره حقوقی و سرمایه‌گذاری</h3>
+        <p>مقرر شد مشاوره تخصصی در زمینه ساختار سرمایه‌گذاری، تضامین، تعهدات شرکا، حقوق مدیریتی و قرارداد سهام‌داران دریافت شود.</p>
+        <p><b>مسئولین:</b> حامد رحیمی و سهیل مقدم</p>
+        <h3>۵. برنامه اجرایی (Action Plan)</h3>
+        <table>
+          <thead><tr><th>اقدام</th><th>مسئول</th><th>مهلت</th></tr></thead>
+          <tbody>
+            <tr><td>تکمیل مدل مالی، GMV و Cash Flow</td><td>سعید محمدی</td><td>۱۸ آذر</td></tr>
+            <tr><td>تکمیل ارزش‌گذاری و ساختار سهام</td><td>تیم مؤسس</td><td>۱۸ آذر</td></tr>
+            <tr><td>دریافت مشاوره حقوقی و سرمایه‌گذاری</td><td>حامد رحیمی و سهیل مقدم</td><td>۱۸ آذر</td></tr>
+            <tr><td>برگزاری جلسه نهایی با علی مردانی</td><td>تیم اصلی</td><td>حداکثر ۲۲ آذر</td></tr>
+            <tr><td>نهایی‌سازی چارچوب سرمایه‌گذاری</td><td>تیم اصلی و سرمایه‌گذار</td><td>جلسه مشترک</td></tr>
+            <tr><td>آغاز فرآیند ثبت شرکت و آماده‌سازی دفتر مرکزی</td><td>تیم مؤسس</td><td>۱۵ تا ۲۰ دی</td></tr>
+          </tbody>
+        </table>
+        <h3>جمع‌بندی</h3>
+        <p>اولویت تیم، تکمیل مستندات مالی و حقوقی، نهایی‌سازی ساختار سرمایه‌گذاری و تعهدات شرکا و فراهم‌سازی مقدمات تأسیس شرکت، پیش از خروج احتمالی سرمایه‌گذار از کشور در پایان دی‌ماه است.</p>
+        <p>تمامی توافقات سرمایه‌گذاری و تضامین، اولیه و منوط به بررسی تخصصی و نهایی‌سازی قراردادها هستند.</p>
+      </div>
+    </details>
+  </div>
+</section>
 <section id="money" class="gate">
   <div class="page-tabs" role="tablist">
     <button type="button" role="tab" data-tab="overall" aria-selected="true">انواع مدل های درآمدی</button>
-    <button type="button" role="tab" data-tab="horizon" aria-selected="false">افق بعدی · سوپراپ یا سوپرسایت</button>
-    <button type="button" role="tab" data-tab="finance" aria-selected="false">نمای مالی</button>
+    <button type="button" role="tab" data-tab="funnel" aria-selected="false">فانل</button>
+    <button type="button" role="tab" data-tab="horizon" aria-selected="false">سوپر وب اپ</button>
   </div>
   <div id="horizon" class="tab-panel" data-panel="horizon">
-  <p class="kicker">افق بعدی · سوپراپ یا سوپرسایت</p>
+  <p class="kicker">سوپر وب اپ</p>
   <h2>خدماتی که بعداً می‌توانند کنار معامله پول بسازند</h2>
   <button type="button" class="card spend" id="openLead"><span class="tag">تابلو رهبری</span><h3>نبض تراکنش و درآمد خدمات</h3><span class="unit">امروز و این ماه، به ریال. برای دیدن جزئیات کلیک کنید.</span></button>
   <div class="svc-grid">
 <div class="card"><span class="tag">کارمزد استعلام و پرداخت</span><h3>خلافی و استعلام</h3><div class="chips"><span>استعلام خلافی خودرو</span><span>خلافی موتور</span><span>مشاهده عکس خلافی</span><span>سرویس اعتراض به جریمه</span></div></div>
 <div class="card"><span class="tag">کارمزد پرداخت عوارض</span><h3>عوارض و طرح ترافیک</h3><div class="chips"><span>عوارض آزادراهی</span><span>عوارض سالانه</span><span>طرح ترافیک</span><span>پارک حاشیه‌ای تهران</span><span>اشتراک اطلاع‌رسانی</span></div></div>
-<div class="card"><span class="tag">کارمزد استعلام مدرک</span><h3>پلاک و مدارک</h3><div class="chips"><span>استعلام پلاک</span><span>استعلام تاریخچه پلاک</span><span>استعلام کارت و سند خودرو</span><span>مدیریت پلاک‌ها</span></div></div>
-<div class="card"><span class="tag">کارمزد استعلام سابقه</span><h3>گواهینامه و سوابق</h3><div class="chips"><span>استعلام گواهینامه</span><span>استعلام اصالت خودرو</span><span>استعلام معاینه فنی</span></div></div>
-<div class="card"><span class="tag">کمیسیون صدور و تمدید</span><h3>بیمه</h3><div class="chips"><span>استعلام بیمه شخص ثالث</span><span>بیمه بدنه</span><span>پرداخت اقساط بیمه</span><span>بیمه شخص ثالث قسطی</span></div></div>
-<div class="card"><span class="tag">کارمزد محاسبه و پرداخت</span><h3>مالیات و معاملات</h3><div class="chips"><span>مالیات نقل و انتقال خودرو</span><span>مالیات انتقال موتور</span><span>معاملات خودرو</span></div></div>
-<div class="card"><span class="tag">حاشیه فروش یدک، سرویس و حمل</span><h3>سرویس‌های جانبی</h3><div class="chips"><span>مارکت پلیس لوازم یدکی خودرو</span><span>مارکت پلیس سرویس های خودرویی مثل اسنپ کارفیکس</span><span>حمل و نقل خودرو کشوری</span></div></div>
+<div class="card"><span class="tag">کارمزد استعلام مدرک</span><h3>پلاک و مدارک</h3><div class="chips"><span>استعلام پلاک</span><span>استعلام تاریخچه پلاک</span><span>استعلام کارت و سند خودرو</span></div></div>
+<div class="card"><span class="tag">کارمزد استعلام سابقه</span><h3>گواهینامه و سوابق</h3><div class="chips"><span>استعلام گواهینامه</span><span>استعلام معاینه فنی</span></div></div>
+<div class="card"><span class="tag">کمیسیون صدور و تمدید</span><h3>بیمه</h3><div class="chips"><span>بیمه شخص ثالث</span><span>بیمه بدنه</span></div></div>
+<div class="card"><span class="tag">کارمزد محاسبه و پرداخت</span><h3>مالیات و معاملات</h3><div class="chips"><span>مالیات نقل و انتقال خودرو</span><span>مالیات انتقال موتور</span></div></div>
+<div class="card"><span class="tag">حاشیه فروش یدک، سرویس و حمل</span><h3>سرویس‌های جانبی</h3><div class="chips"><span>لوازم یدکی خودرو</span><span>سرویس های خودرویی</span><span>حمل و نقل خودرو</span></div></div>
 <div class="card"><span class="tag">کمیسیون معامله و قرارداد</span><h3>خرید و فروش</h3><div class="chips"><span>قولنامه‌نویس آنلاین</span><span>مشاوره خرید خودرو</span></div></div>
 <div class="card"><span class="tag">کارمزد و کمیسیون خدمات موتور</span><h3>خدمات موتور</h3><div class="chips"><span>بیمه شخص ثالث موتور</span><span>قطعات موتورسیکلت</span></div></div>
   </div>
@@ -442,6 +554,21 @@ button.spend:hover{border-color:var(--accent)}
       <p class="note" id="spendNote"></p>
     </div>
   </div>
+  </div>
+  <div id="funnel" class="tab-panel" data-panel="funnel">
+    <div class="funnel-board">
+      <h2>فانل</h2>
+      <div class="funnel-configs">
+        <label class="funnel-config"><span class="team call">Call Center</span><b>Lead</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="100" data-funnel="0" aria-label="Call Center Lead"><span>٪</span></span></label>
+        <label class="funnel-config"><span class="team call">Call Center</span><b>Reserve</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="45" data-funnel="1" aria-label="Call Center Reserve"><span>٪</span></span></label>
+        <label class="funnel-config"><span class="team inspect">Inspectors</span><b>Inspection</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="62" data-funnel="2" aria-label="Inspectors Inspection"><span>٪</span></span></label>
+        <label class="funnel-config"><span class="team sales">Sales Team</span><b>Carlist</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="57" data-funnel="3" aria-label="Sales Team Carlist"><span>٪</span></span></label>
+        <label class="funnel-config"><span class="team sales">Sales Team</span><b>Negotiation</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="56" data-funnel="4" aria-label="Sales Team Negotiation"><span>٪</span></span></label>
+        <label class="funnel-config"><span class="team sales">Sales Team</span><b>Buy</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="50" data-funnel="5" aria-label="Sales Team Buy"><span>٪</span></span></label>
+      </div>
+      <div class="funnel-chart" id="funnelChart"></div>
+      <div class="funnel-total" id="funnelTotal"></div>
+    </div>
   </div>
   <div id="overall" class="tab-panel on" data-panel="overall">
     <p class="kicker">انواع مدل های درآمدی</p>
@@ -2674,6 +2801,7 @@ button.spend:hover{border-color:var(--accent)}
     });
     paintInputs();
     paintOverall();
+    paintFunnel();
   }
   function rowBar(label, value, max, meta) {
     var w = Math.max(0, Math.min(100, value / max * 100));
@@ -2951,7 +3079,7 @@ button.spend:hover{border-color:var(--accent)}
     if (name === "deck") show(index);
     else if (name === "proposal") showProposal(pindex);
     else if (name === "deck-backup" || name === "proposal-backup") showBackup(name === "proposal-backup" ? bpIndex : bIndex);
-    else document.getElementById("now").textContent = name === "menu" ? "منو" : (name === "history" ? "تاریخچه" : "نمای مالی و افق درآمد");
+    else document.getElementById("now").textContent = name === "menu" ? "منو" : (name === "history" ? "تاریخچه" : (name === "mom" ? "صورتجلسه" : "نمای مالی و افق درآمد"));
     if (name === "money") showMoneyTab("overall");
   }
   document.body.addEventListener("click", function (event) {
@@ -3082,6 +3210,43 @@ button.spend:hover{border-color:var(--accent)}
   document.querySelector(".page-tabs").addEventListener("click", function (event) {
     var btn = event.target.closest("[data-tab]");
     if (btn) showMoneyTab(btn.getAttribute("data-tab"));
+  });
+  var funnelSteps = [
+    { team: "Call Center", step: "Lead" },
+    { team: "Call Center", step: "Reserve" },
+    { team: "Inspectors", step: "Inspection" },
+    { team: "Sales Team", step: "Carlist" },
+    { team: "Sales Team", step: "Negotiation" },
+    { team: "Sales Team", step: "Buy" }
+  ];
+  function funnelPct(n) {
+    if (!isFinite(n)) return "—";
+    var digits = Math.abs(n - Math.round(n)) < 0.05 ? 0 : 1;
+    return fa(n, digits) + "٪";
+  }
+  function paintFunnel() {
+    var rates = funnelSteps.map(function (_, index) {
+      var el = document.querySelector("[data-funnel='" + index + "']");
+      var n = el ? parseNum(el.value) : NaN;
+      return isFinite(n) && n > 0 ? n : 0;
+    });
+    var share = [];
+    rates.forEach(function (rate, index) {
+      share.push(index === 0 ? rate : share[index - 1] * rate / 100);
+    });
+    var base = Math.max.apply(null, share.concat([1]));
+    document.getElementById("funnelChart").innerHTML = funnelSteps.map(function (step, index) {
+      var level = share[index];
+      var width = Math.max(level > 0 ? 1.5 : 0, level / base * 100);
+      var label = funnelPct(level) + (index > 0 ? " (" + funnelPct(rates[index]) + ")" : "");
+      var inside = width >= 28;
+      return "<div class='funnel-row'><div class='funnel-name'><b>" + step.step + "</b><span>" + step.team + "</span></div><div class='funnel-track'><div class='funnel-bar' style='width:" + width + "%'>" + (inside ? "<span class='funnel-val'>" + label + "</span>" : "<span class='funnel-val out'>" + label + "</span>") + "</div></div></div>";
+    }).join("");
+    var total = share[0] > 0 ? funnelPct(share[share.length - 1] / share[0] * 100) : "—";
+    document.getElementById("funnelTotal").innerHTML = "<b>" + total + "</b><span>Lead to Buy</span>";
+  }
+  document.getElementById("funnel").addEventListener("input", function (event) {
+    if (event.target.closest("[data-funnel]")) paintFunnel();
   });
   document.getElementById("finance").addEventListener("input", function (event) {
     var field = event.target.closest("[data-bind]");
