@@ -264,33 +264,56 @@ body[data-view="menu"] #home,body[data-view="menu"] #now,body[data-view="history
 .mom-when span{color:var(--muted);font-size:14px;font-weight:700}
 .mom-item summary::after{content:"";width:8px;height:8px;border-left:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none}
 .mom-item[open] summary::after{transform:rotate(-135deg);margin-top:4px}
-.funnel-board{background:#3d4654;color:#f7f8fa;border-radius:18px;padding:20px 18px 16px;display:flex;flex-direction:column;gap:16px}
-.funnel-board h2{margin:0;text-align:center;color:#fff;font-size:32px}
-.funnel-configs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.funnel-config{background:#f7f8fa;color:#1c2430;border:1px solid #d5dbe3;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
-.funnel-config .team{font-size:11px;font-weight:700}
-.funnel-config .team.call{color:#a87400}
-.funnel-config .team.inspect{color:#087f78}
-.funnel-config .team.sales{color:#8e4e4a}
-.funnel-config b{font-size:14px}
-.funnel-pct{display:flex;align-items:center;gap:4px}
-.funnel-pct input{width:100%;box-sizing:border-box;border:1px solid #c5ced8;border-radius:6px;padding:6px 8px;font:inherit;background:#fff;color:#1c2430}
-.funnel-pct span{font-weight:700}
-.funnel-chart{display:flex;flex-direction:column;gap:8px}
-.funnel-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
-.funnel-name{display:flex;flex-direction:column;gap:2px}
-.funnel-name b{font-size:15px}
-.funnel-name span{font-size:12px;color:#c5ced8}
-.funnel-track{display:flex;justify-content:center;align-items:center;min-height:32px}
-.funnel-bar{position:relative;height:30px;background:#e0a106;border-radius:3px;display:flex;align-items:center;justify-content:center;min-width:6px}
-.funnel-val{font-weight:700;font-size:13px;white-space:nowrap;color:#1c1408}
-.funnel-val.out{position:absolute;top:50%;right:calc(100% + 8px);transform:translateY(-50%);background:#e8edf2;color:#1c2430;border-radius:4px;padding:3px 8px}
-.funnel-total{text-align:center}
-.funnel-total b{display:block;font-size:28px;line-height:1.2}
-.funnel-total span{color:#c5ced8;font-size:13px}
+.funnel-money{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.funnel-money div{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.funnel-money span{font-size:13px;color:var(--muted);font-weight:700}
+.funnel-money b{font-size:22px;color:var(--accent)}
+.funnel-money .up{background:#e8f6ee;border-color:#1f8a4c}
+.funnel-money .up b{color:#157a3e}
+.funnel-money .down{background:#fdeceb;border-color:#c4453c}
+.funnel-money .down b{color:#b4332c}
+html[data-theme="dark"] .funnel-money .up{background:#123328;border-color:#3dbe7a}
+html[data-theme="dark"] .funnel-money .up b{color:#7ddea8}
+html[data-theme="dark"] .funnel-money .down{background:#3a1c1c;border-color:#e07a72}
+html[data-theme="dark"] .funnel-money .down b{color:#f0aaa4}
+.funnel-head{display:flex;align-items:center;gap:10px}
+.funnel-reset{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0}
+.funnel-reset:hover{border-color:var(--accent);color:var(--accent)}
+.funnel-table{display:grid;grid-template-columns:118px minmax(0,1fr) 108px 132px;gap:10px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.funnel-step{font-weight:700}
+.funnel-track{display:flex;align-items:center;gap:8px;min-height:34px}
+.funnel-meter{flex:1;min-width:0;display:flex;justify-content:center;align-items:center}
+.funnel-split{flex:none;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+.funnel-bar{position:relative;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:fit-content;padding:0 10px;font-weight:700}
+.funnel-bar span{white-space:nowrap}
+.funnel-bar.s0{background:#065e59;color:#fff}
+.funnel-bar.s1{background:#087F78;color:#fff}
+.funnel-bar.s2{background:#2a9992;color:#fff}
+.funnel-bar.s3{background:#5cb3ad;color:#10211f}
+.funnel-bar.s4{background:#8eccc7;color:#10211f}
+.funnel-bar.s5{background:#c5e6e3;color:#10211f}
+html[data-theme="dark"] .funnel-bar.s0{background:#d7f4f1;color:#0B1220}
+html[data-theme="dark"] .funnel-bar.s1{background:#5EBEB6;color:#0B1220}
+html[data-theme="dark"] .funnel-bar.s2{background:#3d8f89;color:#fff}
+html[data-theme="dark"] .funnel-bar.s3{background:#2a6b67;color:#fff}
+html[data-theme="dark"] .funnel-bar.s4{background:#1c4a47;color:#fff}
+html[data-theme="dark"] .funnel-bar.s5{background:#123330;color:#fff}
+.funnel-pct{display:flex;align-items:center;gap:4px;font-weight:700}
+.funnel-pct input,.funnel-buy input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;background:var(--page);color:var(--text)}
+.funnel-buy{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted);font-weight:700}
+.funnel-buy input{border-color:var(--gold)}
+.funnel-total{align-self:center;width:fit-content;margin-inline:auto;display:flex;flex-direction:column;gap:2px;align-items:center;border:1px solid var(--accent);border-radius:12px;padding:8px 18px;background:var(--page);text-align:center}
+.funnel-total b{font-size:28px;color:var(--accent);line-height:1.15}
+.funnel-total span{color:var(--muted)}
+.cost-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.cost-table{width:100%;border-collapse:collapse;min-width:760px}
+.cost-table input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;background:var(--page);color:var(--text)}
+.cost-table .cost-sum td{font-weight:700}
+.cost-lead{font-weight:700}
+.cost-add{align-self:flex-start;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+.cost-table button{border:0;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:18px}
 #finance.tab-panel{display:none !important}
-@media (max-width:1100px){.funnel-configs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){.funnel-configs{grid-template-columns:1fr 1fr}.funnel-row{grid-template-columns:1fr}}
+@media (max-width:760px){.funnel-money{grid-template-columns:1fr 1fr}.funnel-table{grid-template-columns:1fr 1fr;padding:12px}.funnel-track{grid-column:1 / -1}}
 .mom-body{display:flex;flex-direction:column;gap:14px;padding:0 18px 18px;line-height:1.75}
 .mom-body h3{margin:6px 0 0;font-size:18px}
 .mom-body p,.mom-body ul{margin:0}
@@ -303,6 +326,14 @@ body[data-view="menu"] #home,body[data-view="menu"] #now,body[data-view="history
 .page-tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
 .tab-panel{display:none;flex-direction:column;gap:16px}
 .tab-panel.on{display:flex}
+.gmv-box{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px}
+.gmv-box h3{margin:0;font-size:16px}
+.gmv-box p{margin:0;color:var(--muted);font-size:13px}
+.gmv-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.gmv-cards .card{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--page)}
+.gmv-cards .figure{font-size:20px}
+.gmv-cards .tag{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:2px;border-radius:12px;line-height:1.35;white-space:normal}
+.gmv-cards .tag .sub{font-size:11px;font-weight:500;color:var(--muted)}
 .rev-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .rev-kpis .card{display:flex;flex-direction:column;gap:4px;min-width:0}
 .rev-kpis .figure{font-size:22px}
@@ -329,8 +360,8 @@ body[data-view="menu"] #home,body[data-view="menu"] #now,body[data-view="history
 .rev-switch i{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .rev-switch[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
 .rev-switch[aria-pressed="true"] i{right:auto;left:2px}
-@media (max-width:1100px){.rev-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.rev-kpis{grid-template-columns:1fr}}
+@media (max-width:1100px){.rev-kpis,.gmv-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.rev-kpis,.gmv-cards{grid-template-columns:1fr}}
 .menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .menu-grid button,.back{text-align:right;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:28px 22px;cursor:pointer;font:inherit}
 .menu-grid button{display:grid;gap:8px;align-content:start}
@@ -481,11 +512,11 @@ button.spend:hover{border-color:var(--accent)}
 <section id="money" class="gate">
   <div class="page-tabs" role="tablist">
     <button type="button" role="tab" data-tab="overall" aria-selected="true">انواع مدل های درآمدی</button>
-    <button type="button" role="tab" data-tab="funnel" aria-selected="false">فانل</button>
+    <button type="button" role="tab" data-tab="funnel" aria-selected="false">Funnel</button>
+    <button type="button" role="tab" data-tab="costs" aria-selected="false">هزینه ها</button>
     <button type="button" role="tab" data-tab="horizon" aria-selected="false">سوپر وب اپ</button>
   </div>
   <div id="horizon" class="tab-panel" data-panel="horizon">
-  <p class="kicker">سوپر وب اپ</p>
   <h2>خدماتی که بعداً می‌توانند کنار معامله پول بسازند</h2>
   <button type="button" class="card spend" id="openLead"><span class="tag">تابلو رهبری</span><h3>نبض تراکنش و درآمد خدمات</h3><span class="unit">امروز و این ماه، به ریال. برای دیدن جزئیات کلیک کنید.</span></button>
   <div class="svc-grid">
@@ -523,7 +554,6 @@ button.spend:hover{border-color:var(--accent)}
   </div>
   </div>
   <div id="finance" class="tab-panel" data-panel="finance">
-  <p class="kicker">نمای مالی</p>
   <h2>دو بخش سرمایه خرید سهام است؛ سرمایه‌گذار چه می‌گیرد</h2>
   <div class="play">
     <label>جمع دو بخش، میلیون<input id="checkSize" type="number" min="0" step="100" value="60000"></label>
@@ -555,23 +585,54 @@ button.spend:hover{border-color:var(--accent)}
     </div>
   </div>
   </div>
-  <div id="funnel" class="tab-panel" data-panel="funnel">
-    <div class="funnel-board">
-      <h2>فانل</h2>
-      <div class="funnel-configs">
-        <label class="funnel-config"><span class="team call">Call Center</span><b>Lead</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="100" data-funnel="0" aria-label="Call Center Lead"><span>٪</span></span></label>
-        <label class="funnel-config"><span class="team call">Call Center</span><b>Reserve</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="45" data-funnel="1" aria-label="Call Center Reserve"><span>٪</span></span></label>
-        <label class="funnel-config"><span class="team inspect">Inspectors</span><b>Inspection</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="62" data-funnel="2" aria-label="Inspectors Inspection"><span>٪</span></span></label>
-        <label class="funnel-config"><span class="team sales">Sales Team</span><b>Carlist</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="57" data-funnel="3" aria-label="Sales Team Carlist"><span>٪</span></span></label>
-        <label class="funnel-config"><span class="team sales">Sales Team</span><b>Negotiation</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="56" data-funnel="4" aria-label="Sales Team Negotiation"><span>٪</span></span></label>
-        <label class="funnel-config"><span class="team sales">Sales Team</span><b>Buy</b><span class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="50" data-funnel="5" aria-label="Sales Team Buy"><span>٪</span></span></label>
-      </div>
-      <div class="funnel-chart" id="funnelChart"></div>
-      <div class="funnel-total" id="funnelTotal"></div>
+  <div id="funnel" class="tab-panel" data-panel="funnel" dir="ltr" lang="en">
+    <div class="funnel-money"><div class="up"><span>Revenue</span><b id="funnelRevenue"></b></div><div class="down"><span>Costs</span><b id="funnelCosts"></b></div><div class="down"><span>Marketing cost</span><b id="funnelMarketing"></b></div><div id="funnelProfitBox"><span>Profit</span><b id="funnelProfit"></b></div></div>
+    <div class="funnel-head"><h2>Funnel</h2><button type="button" id="funnelReset" class="funnel-reset" title="Reset to preset" aria-label="Reset to preset"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4.2V9h-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="funnel-table">
+      <div class="funnel-step">Lead</div>
+      <div class="funnel-track"><div class="funnel-meter"><div class="funnel-bar s0" id="fbar0"><span id="fcount0"></span></div></div><span class="funnel-split" id="fsplit0"></span></div>
+      <div class="funnel-pct">100%</div>
+      <div></div>
+      <div class="funnel-step">Reserve</div>
+      <div class="funnel-track"><div class="funnel-meter"><div class="funnel-bar s1" id="fbar1"><span id="fcount1"></span></div></div><span class="funnel-split" id="fsplit1"></span></div>
+      <label class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="50" data-funnel="1" aria-label="Reserve"><span>%</span></label>
+      <div></div>
+      <div class="funnel-step">Inspection</div>
+      <div class="funnel-track"><div class="funnel-meter"><div class="funnel-bar s2" id="fbar2"><span id="fcount2"></span></div></div><span class="funnel-split" id="fsplit2"></span></div>
+      <label class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="45" data-funnel="2" aria-label="Inspection"><span>%</span></label>
+      <div></div>
+      <div class="funnel-step">Carlist</div>
+      <div class="funnel-track"><div class="funnel-meter"><div class="funnel-bar s3" id="fbar3"><span id="fcount3"></span></div></div><span class="funnel-split" id="fsplit3"></span></div>
+      <label class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="90" data-funnel="3" aria-label="Carlist"><span>%</span></label>
+      <div></div>
+      <div class="funnel-step">Negotiation</div>
+      <div class="funnel-track"><div class="funnel-meter"><div class="funnel-bar s4" id="fbar4"><span id="fcount4"></span></div></div><span class="funnel-split" id="fsplit4"></span></div>
+      <label class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="70" data-funnel="4" aria-label="Negotiation"><span>%</span></label>
+      <div></div>
+      <div class="funnel-step">Buy</div>
+      <div class="funnel-track"><div class="funnel-meter"><div class="funnel-bar s5" id="fbar5"><span id="fcount5"></span></div></div><span class="funnel-split" id="fsplit5"></span></div>
+      <label class="funnel-pct"><input type="number" min="0" max="100" step="0.1" value="10" data-funnel="5" aria-label="Sales Team Buy"><span>%</span></label>
+      <label class="funnel-buy">Buy count<input id="funnelBuy" type="number" min="0" step="1" value="15" aria-label="Buy count"></label>
     </div>
+    <div class="funnel-total" id="funnelTotal"></div>
+  </div>
+  <div id="costs" class="tab-panel" data-panel="costs">
+    <h2>هزینه ها</h2>
+    <div class="cost-wrap">
+      <table class="cost-table">
+        <thead><tr><th>Title</th><th>Count</th><th>Fee</th><th>Amount</th><th></th></tr></thead>
+        <tbody id="costBody"></tbody>
+        <tfoot><tr class="cost-sum"><td>جمع</td><td></td><td></td><td id="costSum"></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <button type="button" class="cost-add" id="costAdd">ردیف جدید</button>
   </div>
   <div id="overall" class="tab-panel on" data-panel="overall">
-    <p class="kicker">انواع مدل های درآمدی</p>
+    <section class="gmv-box">
+      <h3>GMV vs Company Value</h3>
+      <div class="gmv-cards" id="gmvCards"></div>
+      <p>GMV فروش روزانه ردیف‌های روشن پلتفرم ضرب در قیمت متوسط خودرو است. درآمد جمع ردیف‌های روشن است. ارزش شرکت پنج برابر درآمد سالانه است.</p>
+    </section>
     <h2>مدل های درآمدی</h2>
     <div class="rev-kpis" id="revKpis"></div>
     <div class="rev-tools">
@@ -2488,7 +2549,7 @@ button.spend:hover{border-color:var(--accent)}
   }
   function paintInputs() {
     document.querySelectorAll("input[inputmode=decimal]").forEach(function (el) {
-      if (document.activeElement === el) return;
+      if (document.activeElement === el || el.closest("#funnel")) return;
       var n = parseNum(el.value);
       if (String(el.value).trim() === "" || !isFinite(n)) return;
       el.value = formatInput(n, el.getAttribute("step"));
@@ -3152,6 +3213,18 @@ button.spend:hover{border-color:var(--accent)}
     var dailyPlatform = sumBy(platform, "monthRev");
     var dailySuper = sumBy(superapp, "monthRev");
     var dailyTx = sumBy(platform, "dailyTx");
+    var priceMillion = parseNum(document.getElementById("price").value);
+    if (!isFinite(priceMillion) || priceMillion <= 0) priceMillion = 2500;
+    var dailyGmv = sumBy(platform, "sold") * priceMillion * 1e7;
+    var dailyRev = dailyPlatform + dailySuper;
+    var yearlyRev = dailyRev * 30 * 12;
+    document.getElementById("gmvCards").innerHTML = [
+      revMoneyCard("GMV ماهانه", "Monthly GMV", dailyGmv * 30, false),
+      revMoneyCard("درآمد ماهانه", "Monthly Revenue", dailyRev * 30, false),
+      revMoneyCard("GMV سالانه", "Yearly GMV", dailyGmv * 30 * 12, false),
+      revMoneyCard("درآمد سالانه", "Yearly Revenue", yearlyRev, false),
+      revMoneyCard("ارزش شرکت · ۵×", "Company Value", yearlyRev * 5, true)
+    ].join("");
     document.getElementById("revKpis").innerHTML = [
       revMoneyCard("درآمد روزانه پلتفرم", "Daily Platform Revenue", dailyPlatform, false),
       revMoneyCard("درآمد ماهانه پلتفرم", "Monthly Platform Revenue", dailyPlatform * 30, false),
@@ -3219,34 +3292,158 @@ button.spend:hover{border-color:var(--accent)}
     { team: "Sales Team", step: "Negotiation" },
     { team: "Sales Team", step: "Buy" }
   ];
+  function funnelNum(n, digits) {
+    if (!isFinite(n)) return "—";
+    return n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
   function funnelPct(n) {
     if (!isFinite(n)) return "—";
     var digits = Math.abs(n - Math.round(n)) < 0.05 ? 0 : 1;
-    return fa(n, digits) + "٪";
+    return funnelNum(n, digits) + "%";
+  }
+  function funnelQty(n) {
+    if (!isFinite(n)) return "—";
+    var digits = Math.abs(n) >= 10 || Math.abs(n - Math.round(n)) < 0.05 ? 0 : 1;
+    return funnelNum(n, digits);
   }
   function paintFunnel() {
-    var rates = funnelSteps.map(function (_, index) {
-      var el = document.querySelector("[data-funnel='" + index + "']");
+    var rates = [100];
+    for (var i = 1; i < funnelSteps.length; i++) {
+      var el = document.querySelector("[data-funnel='" + i + "']");
       var n = el ? parseNum(el.value) : NaN;
-      return isFinite(n) && n > 0 ? n : 0;
+      rates.push(isFinite(n) && n > 0 ? n : 0);
+    }
+    var buyEl = document.getElementById("funnelBuy");
+    var buy = buyEl ? parseNum(buyEl.value) : NaN;
+    var counts = [];
+    counts[funnelSteps.length - 1] = isFinite(buy) && buy > 0 ? buy : 0;
+    for (var step = funnelSteps.length - 2; step >= 0; step--) {
+      counts[step] = rates[step + 1] > 0 ? counts[step + 1] / (rates[step + 1] / 100) : NaN;
+    }
+    var lead = counts[0];
+    var base = isFinite(lead) && lead > 0 ? lead : 1;
+    counts.forEach(function (count, index) {
+      var bar = document.getElementById("fbar" + index);
+      var label = document.getElementById("fcount" + index);
+      var split = document.getElementById("fsplit" + index);
+      if (!bar || !label) return;
+      var width = isFinite(count) && count > 0 ? Math.max(2, count / base * 100) : 0;
+      bar.style.width = width + "%";
+      label.textContent = isFinite(count) ? funnelNum(count, 0) : "—";
+      if (split) split.textContent = isFinite(count) ? "w " + funnelQty(count * 7 / 30) + " · d " + funnelQty(count / 30) : "—";
     });
-    var share = [];
-    rates.forEach(function (rate, index) {
-      share.push(index === 0 ? rate : share[index - 1] * rate / 100);
-    });
-    var base = Math.max.apply(null, share.concat([1]));
-    document.getElementById("funnelChart").innerHTML = funnelSteps.map(function (step, index) {
-      var level = share[index];
-      var width = Math.max(level > 0 ? 1.5 : 0, level / base * 100);
-      var label = funnelPct(level) + (index > 0 ? " (" + funnelPct(rates[index]) + ")" : "");
-      var inside = width >= 28;
-      return "<div class='funnel-row'><div class='funnel-name'><b>" + step.step + "</b><span>" + step.team + "</span></div><div class='funnel-track'><div class='funnel-bar' style='width:" + width + "%'>" + (inside ? "<span class='funnel-val'>" + label + "</span>" : "<span class='funnel-val out'>" + label + "</span>") + "</div></div></div>";
-    }).join("");
-    var total = share[0] > 0 ? funnelPct(share[share.length - 1] / share[0] * 100) : "—";
+    var total = isFinite(lead) && lead > 0 ? funnelPct(counts[counts.length - 1] / lead * 100) : "—";
     document.getElementById("funnelTotal").innerHTML = "<b>" + total + "</b><span>Lead to Buy</span>";
+    paintCosts();
   }
+  var costRows = [
+    { title: "Office Rent", count: 1, fee: 4000000000 },
+    { title: "Product Infra", count: 1, fee: 500000000 },
+    { title: "Call Center", count: 2, fee: 250000000, team: "call" },
+    { title: "Inspector", count: 2, fee: 750000000, team: "inspect" },
+    { title: "Other", count: 1, fee: 500000000 },
+    { title: "CO-Founder", count: 4, fee: 0 },
+    { title: "Sales Agent", count: 1, fee: 600000000, team: "sales" }
+  ];
+  function costText(value) {
+    return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  }
+  function paintFunnelMoney(costs) {
+    var buyEl = document.getElementById("funnelBuy");
+    var buy = buyEl ? parseNum(buyEl.value) : NaN;
+    var shownBuy = isFinite(buy) && buy > 0 ? buy : 0;
+    var leadEl = document.getElementById("fcount0");
+    var shownLead = leadEl ? parseNum(leadEl.textContent) : NaN;
+    var revenue = shownBuy * 600000000;
+    var marketing = isFinite(shownLead) ? shownLead * 3670000 : 0;
+    document.getElementById("funnelRevenue").textContent = funnelNum(revenue, 0);
+    document.getElementById("funnelCosts").textContent = funnelNum(costs, 0);
+    document.getElementById("funnelMarketing").textContent = isFinite(shownLead) ? funnelNum(marketing, 0) : "—";
+    var profit = revenue - costs - marketing;
+    var profitBox = document.getElementById("funnelProfitBox");
+    profitBox.classList.toggle("up", profit > 0);
+    profitBox.classList.toggle("down", profit <= 0);
+    document.getElementById("funnelProfit").textContent = funnelNum(profit, 0);
+  }
+  function paintCosts() {
+    var body = document.getElementById("costBody");
+    if (!body) return;
+    if (!body.dataset.ready) {
+      body.innerHTML = costRows.map(function (row, index) {
+        var countCell = "<td><input type='number' min='0' step='1' data-cost='count' data-i='" + index + "' value='" + row.count + "'></td>";
+        return "<tr><td><input type='text' data-cost='title' data-i='" + index + "' value=\"" + costText(row.title) + "\"></td>"
+          + countCell
+          + "<td><input type='number' min='0' step='1' data-cost='fee' data-i='" + index + "' value='" + row.fee + "'></td>"
+          + "<td data-cost-amount='" + index + "'></td>"
+          + "<td><button type='button' data-cost-remove='" + index + "' aria-label='حذف'>×</button></td></tr>";
+      }).join("");
+      body.dataset.ready = "1";
+      body.querySelectorAll("input[type=number]").forEach(function (el) {
+        el.type = "text";
+        el.setAttribute("inputmode", "decimal");
+        var n = parseNum(el.value);
+        if (isFinite(n)) el.value = formatInput(n, el.getAttribute("step"));
+      });
+    }
+    var sum = 0;
+    costRows.forEach(function (row, index) {
+      var count = isFinite(row.count) ? row.count : 0;
+      var amount = count * (isFinite(row.fee) ? row.fee : 0);
+      sum += amount;
+      var amountCell = body.querySelector("[data-cost-amount='" + index + "']");
+      if (amountCell) amountCell.textContent = fa(amount, 0);
+    });
+    document.getElementById("costSum").textContent = fa(sum, 0);
+    paintFunnelMoney(sum);
+  }
+  function readCostInputs() {
+    document.querySelectorAll("#costBody [data-cost]").forEach(function (input) {
+      var row = costRows[Number(input.getAttribute("data-i"))];
+      if (!row) return;
+      var key = input.getAttribute("data-cost");
+      if (key === "title") row.title = input.value;
+      else {
+        var n = parseNum(input.value);
+        row[key] = isFinite(n) ? n : 0;
+      }
+    });
+  }
+  function rebuildCosts() {
+    var body = document.getElementById("costBody");
+    body.dataset.ready = "";
+    body.innerHTML = "";
+    paintFunnel();
+  }
+  document.getElementById("costs").addEventListener("input", function (event) {
+    if (!event.target.closest("[data-cost]")) return;
+    readCostInputs();
+    paintCosts();
+  });
+  document.getElementById("costs").addEventListener("click", function (event) {
+    if (event.target.id === "costAdd") {
+      readCostInputs();
+      costRows.push({ title: "", count: 1, fee: 0 });
+      rebuildCosts();
+      return;
+    }
+    var remove = event.target.closest("[data-cost-remove]");
+    if (!remove) return;
+    readCostInputs();
+    costRows.splice(Number(remove.getAttribute("data-cost-remove")), 1);
+    rebuildCosts();
+  });
   document.getElementById("funnel").addEventListener("input", function (event) {
-    if (event.target.closest("[data-funnel]")) paintFunnel();
+    if (event.target.closest("[data-funnel], #funnelBuy")) paintFunnel();
+  });
+  document.getElementById("funnelReset").addEventListener("click", function () {
+    var preset = { 1: 50, 2: 45, 3: 90, 4: 70, 5: 10 };
+    Object.keys(preset).forEach(function (key) {
+      var el = document.querySelector("[data-funnel='" + key + "']");
+      if (el) el.value = String(preset[key]);
+    });
+    var buy = document.getElementById("funnelBuy");
+    if (buy) buy.value = "15";
+    paintFunnel();
   });
   document.getElementById("finance").addEventListener("input", function (event) {
     var field = event.target.closest("[data-bind]");
@@ -3314,7 +3511,7 @@ button.spend:hover{border-color:var(--accent)}
   });
   document.addEventListener("focusout", function (event) {
     var el = event.target;
-    if (!el.matches || !el.matches("input[inputmode=decimal]")) return;
+    if (!el.matches || !el.matches("input[inputmode=decimal]") || el.closest("#funnel")) return;
     var n = parseNum(el.value);
     if (String(el.value).trim() === "" || !isFinite(n)) return;
     el.value = formatInput(n, el.getAttribute("step"));
